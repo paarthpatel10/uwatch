@@ -30,6 +30,7 @@ export function AddButton({ result, mediaId, onNavigate }: { result: SearchResul
       const outcome = await addTitleAction(result.ref, status);
       if (!outcome.ok) return void toast.error(outcome.message);
       setAddedId(outcome.data.mediaId);
+      if (!outcome.data.isNew) return void toast.info(`${result.title} is already in your library`);
       toast.success(`Added ${result.title}`, { description: statusLabel(status, result.medium) });
     });
   // Anime specials can run to several episodes; films and one-shots are a single sitting.

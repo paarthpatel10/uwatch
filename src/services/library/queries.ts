@@ -4,7 +4,8 @@ import { cache } from "react";
 import { getDb, type Database } from "@/db/client";
 import { media, mediaSeasons, userLibrary, type LibraryRow, type MediaRow } from "@/db/schema";
 import { percentComplete, totalUnits, unitsFromPosition, type Season } from "@/domain/progress";
-import type { ExternalRef } from "@/services/metadata/types";
+import type { Medium } from "@/domain/media";
+import type { ExternalRef, SearchResult } from "@/services/metadata/types";
 import type { LibraryItem } from "./types";
 
 export function toItem(m: MediaRow, entry: LibraryRow, seasons: Season[]): LibraryItem {
@@ -70,15 +71,28 @@ export const getItem = cache(async (userId: string, mediaId: string) => {
 
 export const refKey = (ref: ExternalRef) => `${ref.provider}:${ref.medium}:${ref.id}`;
 
+/** Recognises a title that was added from one provider and is now found through another. */
+export const titleKey = (medium: Medium, title: string, year: number | null) =>
+  `${medium}:${title.trim().toLowerCase()}:${year ?? ""}`;
+
 /** Which provider results this person already has, so search can say so. */
 export async function getLibraryRefs(userId: string): Promise<Map<string, string>> {
   const rows = await (await getDb())
-    .select({ id: media.id, medium: media.medium, tmdb: media.tmdbId, anilist: media.anilistId, tvmaze: media.tvmazeId })
+    .select({
+      id: media.id,
+      medium: media.medium,
+      title: media.title,
+      released: media.releaseDate,
+      tmdb: media.tmdbId,
+      anilist: media.anilistId,
+      tvmaze: media.tvmazeId,
+    })
     .from(userLibrary)
     .innerJoin(media, eq(media.id, userLibrary.mediaId))
     .where(eq(userLibrary.userId, userId));
   const refs = new Map<string, string>();
-  for (const { id, medium, ...ids } of rows) {
+  for (const { id, medium, title, released, ...ids } of rows) {
+    refs.set(titleKey(medium, title, released ? Number(released.slice(0, 4)) : null), id);
     for (const provider of ["tmdb", "anilist", "tvmaze"] as const) {
       const external = ids[provider];
       if (external) refs.set(refKey({ provider, medium, id: external }), id);
@@ -86,3 +100,6 @@ export async function getLibraryRefs(userId: string): Promise<Map<string, string
   }
   return refs;
 }
+
+export const findInLibrary = (refs: Map<string, string>, result: SearchResult) =>
+  refs.get(refKey(result.ref)) ?? refs.get(titleKey(result.medium, result.title, result.year));

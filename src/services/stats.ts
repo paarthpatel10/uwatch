@@ -9,10 +9,6 @@ import type { LibraryItem } from "./library/types";
 export type ByMedium = Record<Medium, number>;
 const zero = (): ByMedium => ({ film: 0, television: 0, anime: 0, manga: 0 });
 
-export function mean(values: number[]): number | null {
-  return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
-}
-
 const isRated = (item: LibraryItem): item is LibraryItem & { rating: number } => item.rating !== null;
 /** Rewatching something means it has been finished before. */
 export const isFinished = (item: LibraryItem) => item.status === "completed" || item.status === "rewatching";
@@ -24,11 +20,7 @@ export function summarize(items: LibraryItem[]) {
     tracked[item.medium] += 1;
     if (isFinished(item)) finished[item.medium] += 1;
   }
-  const averages = Object.fromEntries(
-    MEDIUMS.map((m) => [m, mean(items.filter((i) => i.medium === m).filter(isRated).map((i) => i.rating))]),
-  ) as Record<Medium, number | null>;
-  const rated = items.filter(isRated);
-  return { tracked, finished, averages, average: mean(rated.map((i) => i.rating)), ratedCount: rated.length };
+  return { tracked, finished };
 }
 
 /** Ratings grouped by whole number; 8.5 counts toward 8. */

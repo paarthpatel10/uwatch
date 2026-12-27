@@ -96,7 +96,19 @@ export async function upsertMedia(db: Database, details: TitleDetails): Promise<
   if (details.imdbId) matches.push(eq(media.imdbId, details.imdbId));
 
   const [existing] = matches.length ? await db.select().from(media).where(or(...matches)).limit(1) : [];
-  if (existing) return existing.id;
+  if (existing) {
+    // Remember every provider id, so the next search recognises the title directly.
+    await db
+      .update(media)
+      .set({
+        tmdbId: existing.tmdbId ?? details.tmdbId,
+        anilistId: existing.anilistId ?? details.anilistId,
+        tvmazeId: existing.tvmazeId ?? details.tvmazeId,
+        imdbId: existing.imdbId ?? details.imdbId,
+      })
+      .where(eq(media.id, existing.id));
+    return existing.id;
+  }
 
   const [created] = await db.insert(media).values(values).returning({ id: media.id });
   if (seasons.length > 0) {

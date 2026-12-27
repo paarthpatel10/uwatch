@@ -34,6 +34,7 @@ describe("library against a real Postgres", () => {
     // The same show arriving from a different provider, matched by IMDb id.
     const b = await addTitle(YOU, { ...show, tvmazeId: null, tmdbId: 99 }, "planned", db);
     expect(b.mediaId).toBe(a.mediaId);
+    expect((await db.select().from(media))[0]).toMatchObject({ tvmazeId: 1, tmdbId: 99 });
     await setRating(ME, a.mediaId, 8.5, db);
     expect((await mine(a.mediaId)).rating).toBe(8.5);
     expect((await loadItems(db, YOU, a.mediaId))[0]).toMatchObject({ rating: null, status: "planned" });

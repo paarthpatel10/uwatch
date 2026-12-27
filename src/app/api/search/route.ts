@@ -2,7 +2,7 @@ import { z } from "zod";
 import { MEDIUMS } from "@/domain/media";
 import type { SearchResponse } from "@/features/search/search-dialog";
 import { requireUser } from "@/services/auth/session";
-import { getLibraryRefs, refKey } from "@/services/library/queries";
+import { findInLibrary, getLibraryRefs } from "@/services/library/queries";
 import { searchTitles } from "@/services/metadata";
 
 const schema = z.object({ q: z.string().trim().min(2).max(100), type: z.enum(MEDIUMS).nullable() });
@@ -16,7 +16,7 @@ export async function GET(request: Request) {
   const [outcome, refs] = await Promise.all([searchTitles(input.data.q, input.data.type), getLibraryRefs(user.id)]);
   const body: SearchResponse = {
     notices: outcome.notices,
-    results: outcome.results.map((result) => ({ ...result, mediaId: refs.get(refKey(result.ref)) })),
+    results: outcome.results.map((result) => ({ ...result, mediaId: findInLibrary(refs, result) })),
   };
   return Response.json(body);
 }

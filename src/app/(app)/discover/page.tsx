@@ -4,7 +4,7 @@ import { EmptyState, PageHeader, Section } from "@/components/section";
 import { kindLabel } from "@/domain/media";
 import { AddButton } from "@/features/search/add-button";
 import { requireUser } from "@/services/auth/session";
-import { getLibraryRefs, refKey } from "@/services/library/queries";
+import { findInLibrary, getLibraryRefs, refKey } from "@/services/library/queries";
 import { isMovieSearchReady, trendingShelves } from "@/services/metadata";
 
 export const metadata: Metadata = { title: "Discover" };
@@ -34,7 +34,7 @@ export default async function DiscoverPage() {
                     {result.year && `, ${result.year}`}
                   </p>
                   <div className="mt-auto">
-                    <AddButton result={result} mediaId={refs.get(refKey(result.ref))} />
+                    <AddButton result={result} mediaId={findInLibrary(refs, result)} />
                   </div>
                 </li>
               ))}

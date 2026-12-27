@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { formatAverage } from "@/components/media/rating";
 import { EmptyState, PageHeader, Section } from "@/components/section";
 import { MEDIUMS, MEDIUM_LABELS } from "@/domain/media";
 import type { SearchParams } from "@/features/library/library-view";
@@ -32,7 +31,7 @@ export default async function StatisticsPage({ searchParams }: { searchParams: S
 
   const years = yearlyTotals(months);
   const year = years.find((y) => y.key === params.year)?.key ?? years.at(-1)?.key ?? String(new Date().getFullYear());
-  const { finished, tracked, averages } = summarize(items);
+  const { finished, tracked } = summarize(items);
   const spread = ratingSpread(items);
   const mostRated = Math.max(1, ...spread.map((s) => s.count));
   const genres = genreCounts(items);
@@ -94,13 +93,12 @@ export default async function StatisticsPage({ searchParams }: { searchParams: S
         </Section>
 
         <Section title="All time" className="xl:col-span-2">
-          <table className="w-full max-w-3xl text-left tabular-nums">
+          <table className="w-full max-w-xl text-left tabular-nums">
             <thead className="text-sm text-faint">
               <tr className="border-b border-line [&>th]:pb-2 [&>th]:font-normal [&>th:not(:first-child)]:text-right">
                 <th scope="col">Type</th>
                 <th scope="col">Tracked</th>
                 <th scope="col">Finished</th>
-                <th scope="col">Average rating</th>
               </tr>
             </thead>
             <tbody>
@@ -112,7 +110,6 @@ export default async function StatisticsPage({ searchParams }: { searchParams: S
                   </th>
                   <td>{tracked[m]}</td>
                   <td>{finished[m]}</td>
-                  <td>{formatAverage(averages[m])}</td>
                 </tr>
               ))}
             </tbody>
