@@ -2,6 +2,23 @@
 
 A personal library for films, TV shows, anime and manga. Track. Rate. Relive.
 
+![The dashboard, open on an anime in progress with one cell per episode](docs/screenshots/dashboard.jpg)
+
+| | |
+|---|---|
+| ![A show page with its episode grid and rating](docs/screenshots/title.jpg) | ![The library as a wall of posters with filters](docs/screenshots/library.jpg) |
+| **Every title has its own page.** Press an episode to mark your place, then rate and review it. | **Your whole library.** Filter by type, status, genre or rating. |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-dashboard.jpg" width="240" alt="The dashboard on a phone">
+  <img src="docs/screenshots/mobile-library.jpg" width="240" alt="The library on a phone">
+  <img src="docs/screenshots/mobile-statistics.jpg" width="240" alt="Statistics on a phone">
+</p>
+
+![Statistics: what was watched and read, month by month](docs/screenshots/statistics.jpg)
+
+Screenshots show the built-in sample data. Artwork belongs to its owners.
+
 ## Run it
 
 Needs Node 20.9 or newer. There is no database to install.
