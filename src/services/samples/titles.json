@@ -1,0 +1,517 @@
+[
+  {
+    "title": "Interstellar",
+    "originalTitle": null,
+    "overview": "With Earth failing, a former pilot leaves his children behind to look for a new home through a wormhole near Saturn.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg",
+    "accent": "#8995a2",
+    "releaseDate": "2014-11-05",
+    "releaseStatus": "finished",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Sci-fi"
+    ],
+    "medium": "film",
+    "format": "movie",
+    "runtimeMinutes": 169,
+    "totalUnits": null,
+    "tmdbId": 157336,
+    "anilistId": null,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "The Dark Knight",
+    "originalTitle": null,
+    "overview": "Batman's campaign against Gotham's mob is upended by a criminal who only wants to watch the city turn on itself.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
+    "accent": "#1c3f57",
+    "releaseDate": "2008-07-16",
+    "releaseStatus": "finished",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "medium": "film",
+    "format": "movie",
+    "runtimeMinutes": 152,
+    "totalUnits": null,
+    "tmdbId": 155,
+    "anilistId": null,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Parasite",
+    "originalTitle": "기생충",
+    "overview": "A broke family talks its way, one job at a time, into the home of a wealthy one.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "backdropUrl": null,
+    "accent": "#4d8757",
+    "releaseDate": "2019-05-30",
+    "releaseStatus": "finished",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Thriller"
+    ],
+    "medium": "film",
+    "format": "movie",
+    "runtimeMinutes": 133,
+    "totalUnits": null,
+    "tmdbId": 496243,
+    "anilistId": null,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Dune",
+    "originalTitle": null,
+    "overview": "A noble heir is drawn into a war over the desert planet that produces the most valuable substance in the universe.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg",
+    "accent": "#739d99",
+    "releaseDate": "2021-09-15",
+    "releaseStatus": "finished",
+    "genres": [
+      "Adventure",
+      "Sci-fi"
+    ],
+    "medium": "film",
+    "format": "movie",
+    "runtimeMinutes": 155,
+    "totalUnits": null,
+    "tmdbId": 438631,
+    "anilistId": null,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Whiplash",
+    "originalTitle": null,
+    "overview": "A young drummer meets a teacher who believes greatness is worth any cruelty.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+    "backdropUrl": null,
+    "accent": "#57151b",
+    "releaseDate": "2014-10-10",
+    "releaseStatus": "finished",
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "medium": "film",
+    "format": "movie",
+    "runtimeMinutes": 107,
+    "totalUnits": null,
+    "tmdbId": 244786,
+    "anilistId": null,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Blade Runner 2049",
+    "originalTitle": null,
+    "overview": "A replicant hunter uncovers a secret that sends him looking for a man missing for thirty years.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/ilRyazdMJwN05exqhwK4tMKBYZs.jpg",
+    "accent": "#b12d14",
+    "releaseDate": "2017-10-04",
+    "releaseStatus": "finished",
+    "genres": [
+      "Drama",
+      "Sci-fi"
+    ],
+    "medium": "film",
+    "format": "movie",
+    "runtimeMinutes": 164,
+    "totalUnits": null,
+    "tmdbId": 335984,
+    "anilistId": null,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Severance",
+    "originalTitle": null,
+    "overview": "Mark Scout leads a team at Lumon Industries, whose employees have undergone a severance procedure, which surgically divides their memories between their work and personal lives. This daring experiment in \"work-life balance\" is called into question as Mark finds himself at the center of an unraveling mystery that will force him to confront the true nature of his work… and of himself.",
+    "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/548/1371406.jpg",
+    "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/397/992687.jpg",
+    "accent": "#3778a5",
+    "releaseDate": "2022-02-18",
+    "releaseStatus": "ongoing",
+    "genres": [
+      "Drama",
+      "Sci-fi",
+      "Mystery"
+    ],
+    "medium": "television",
+    "format": "series",
+    "runtimeMinutes": 49,
+    "totalUnits": 19,
+    "tmdbId": null,
+    "anilistId": null,
+    "tvmazeId": 44933,
+    "imdbId": "tt11280740",
+    "seasons": [
+      {
+        "number": 1,
+        "name": null,
+        "episodeCount": 9
+      },
+      {
+        "number": 2,
+        "name": null,
+        "episodeCount": 10
+      }
+    ]
+  },
+  {
+    "title": "Dark",
+    "originalTitle": null,
+    "overview": "A family saga with a supernatural twist, Dark is set in a German town in present day where the disappearance of two young children exposes the double lives and fractured relationships among four families.",
+    "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg",
+    "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/219/547866.jpg",
+    "accent": "#8d724f",
+    "releaseDate": "2017-12-01",
+    "releaseStatus": "finished",
+    "genres": [
+      "Drama",
+      "Sci-fi",
+      "Supernatural"
+    ],
+    "medium": "television",
+    "format": "series",
+    "runtimeMinutes": 56,
+    "totalUnits": 26,
+    "tmdbId": null,
+    "anilistId": null,
+    "tvmazeId": 17861,
+    "imdbId": "tt5753856",
+    "seasons": [
+      {
+        "number": 1,
+        "name": null,
+        "episodeCount": 10
+      },
+      {
+        "number": 2,
+        "name": null,
+        "episodeCount": 8
+      },
+      {
+        "number": 3,
+        "name": null,
+        "episodeCount": 8
+      }
+    ]
+  },
+  {
+    "title": "The Bear",
+    "originalTitle": null,
+    "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
+    "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/629/1574642.jpg",
+    "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/413/1034281.jpg",
+    "accent": "#8c96b6",
+    "releaseDate": "2022-06-23",
+    "releaseStatus": "finished",
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Food"
+    ],
+    "medium": "television",
+    "format": "series",
+    "runtimeMinutes": 35,
+    "totalUnits": 46,
+    "tmdbId": null,
+    "anilistId": null,
+    "tvmazeId": 54198,
+    "imdbId": "tt14452776",
+    "seasons": [
+      {
+        "number": 1,
+        "name": null,
+        "episodeCount": 8
+      },
+      {
+        "number": 2,
+        "name": null,
+        "episodeCount": 10
+      },
+      {
+        "number": 3,
+        "name": "Part III",
+        "episodeCount": 10
+      },
+      {
+        "number": 4,
+        "name": null,
+        "episodeCount": 10
+      },
+      {
+        "number": 5,
+        "name": null,
+        "episodeCount": 8
+      }
+    ]
+  },
+  {
+    "title": "Breaking Bad",
+    "originalTitle": null,
+    "overview": "Breaking Bad follows protagonist Walter White, a chemistry teacher who lives in New Mexico with his wife and teenage son who has cerebral palsy. White is diagnosed with Stage III cancer and given a prognosis of two years left to live. With a new sense of fearlessness based on his medical prognosis, and a desire to secure his family's financial security, White chooses to enter a dangerous world of drugs and crime and ascends to power in this world. The series explores how a fatal diagnosis such as White's releases a typical man from the daily concerns and constraints of normal society and follows his transformation from mild family man to a kingpin of the drug trade.",
+    "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253519.jpg",
+    "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/219/547904.jpg",
+    "accent": "#c69412",
+    "releaseDate": "2008-01-20",
+    "releaseStatus": "finished",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Thriller"
+    ],
+    "medium": "television",
+    "format": "series",
+    "runtimeMinutes": 60,
+    "totalUnits": 62,
+    "tmdbId": null,
+    "anilistId": null,
+    "tvmazeId": 169,
+    "imdbId": "tt0903747",
+    "seasons": [
+      {
+        "number": 1,
+        "name": null,
+        "episodeCount": 7
+      },
+      {
+        "number": 2,
+        "name": null,
+        "episodeCount": 13
+      },
+      {
+        "number": 3,
+        "name": null,
+        "episodeCount": 13
+      },
+      {
+        "number": 4,
+        "name": null,
+        "episodeCount": 13
+      },
+      {
+        "number": 5,
+        "name": null,
+        "episodeCount": 16
+      }
+    ]
+  },
+  {
+    "title": "Frieren: Beyond Journey’s End",
+    "originalTitle": "葬送のフリーレン",
+    "overview": "The adventure is over but life goes on for an elf mage just beginning to learn what living is all about. Elf mage Frieren and her courageous fellow adventurers have defeated the Demon King and brought peace to the land. But Frieren will long outlive the rest of her former party. How will she come to understand what life means to the people around her? Decades after their victory, the funeral of one her friends confronts Frieren with her own near immortality. Frieren sets out to fulfill the last wishes of her comrades and finds herself beginning a new adventure…\n\n(Source: Crunchyroll)",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg",
+    "accent": "#bbf1a1",
+    "releaseDate": "2023-09-29",
+    "releaseStatus": "finished",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "medium": "anime",
+    "format": "series",
+    "runtimeMinutes": 24,
+    "totalUnits": 28,
+    "tmdbId": null,
+    "anilistId": 154587,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Vinland Saga",
+    "originalTitle": "ヴィンランド・サガ",
+    "overview": "Thorfinn is son to one of the Vikings' greatest warriors, but when his father is killed in battle by the mercenary leader Askeladd, he swears to have his revenge. Thorfinn joins Askeladd's band in order to challenge him to a duel, and ends up caught in the middle of a war for the crown of England.\n\n(Source: Kodansha USA)",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101348-2fhDFPCuMNiz.jpg",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101348-pivKKffCAwAY.jpg",
+    "accent": "#f16b5d",
+    "releaseDate": "2019-07-08",
+    "releaseStatus": "finished",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "medium": "anime",
+    "format": "series",
+    "runtimeMinutes": 24,
+    "totalUnits": 24,
+    "tmdbId": null,
+    "anilistId": 101348,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Cowboy Bebop",
+    "originalTitle": "カウボーイビバップ",
+    "overview": "Enter a world in the distant future, where Bounty Hunters roam the solar system. Spike and Jet, bounty hunting partners, set out on journeys in an ever struggling effort to win bounty rewards to survive.\n\nWhile traveling, they meet up with other very interesting people. Could Faye, the beautiful and ridiculously poor gambler, Edward, the computer genius, and Ein, the engineered dog be a good addition to the group?",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1-OquNCNB6srGe.jpg",
+    "accent": "#f16b50",
+    "releaseDate": "1998-04-03",
+    "releaseStatus": "finished",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Sci-fi"
+    ],
+    "medium": "anime",
+    "format": "series",
+    "runtimeMinutes": 24,
+    "totalUnits": 26,
+    "tmdbId": null,
+    "anilistId": 1,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Spirited Away",
+    "originalTitle": "千と千尋の神隠し",
+    "overview": "On the way to their new home, 10-year-old Chihiro Ogino's family stumbles upon a deserted theme park. Intrigued, the family investigates the park, though unbeknownst to them, it is secretly inhabited by spirits who sleep by day and appear at night. When Chihiro's mother and father eat food from a restaurant in the street, angry spirits turn them into pigs. Furthermore, a wide sea has appeared between the spirit world and the human one, trapping Chihiro, the sole human, in a land of spirits. Luckily for her though, a mysterious boy named Haku appears, claiming to know her from the past. Under his instructions, Chihiro secures a job in the bathhouse where Haku works. With only her courage and some new found friends to aid her, Chihiro embarks on a journey to turn her parents back to their original forms and return home.",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199-Sm2RU5PSqw7T.jpg",
+    "accent": "#e45d5d",
+    "releaseDate": "2001-07-20",
+    "releaseStatus": "finished",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Supernatural"
+    ],
+    "medium": "anime",
+    "format": "movie",
+    "runtimeMinutes": 125,
+    "totalUnits": 1,
+    "tmdbId": null,
+    "anilistId": 199,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Your Name.",
+    "originalTitle": "君の名は。",
+    "overview": "Mitsuha Miyamizu, a high school girl, yearns to live the life of a boy in the bustling city of Tokyo—a dream that stands in stark contrast to her present life in the countryside. Meanwhile in the city, Taki Tachibana lives a busy life as a high school student while juggling his part-time job and hopes for a future in architecture.\n\nOne day, Mitsuha awakens in a room that is not her own and suddenly finds herself living the dream life in Tokyo—but in Taki's body! Elsewhere, Taki finds himself living Mitsuha's life in the humble countryside. In pursuit of an answer to this strange phenomenon, they begin to search for one another.\n\nKimi no Na wa. revolves around Mitsuha and Taki's actions, which begin to have a dramatic impact on each other's lives, weaving them into a fabric held together by fate and circumstance.\n\n(Source: MAL Rewrite)",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21519-SUo3ZQuCbYhJ.png",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21519-1ayMXgNlmByb.jpg",
+    "accent": "#0da1e4",
+    "releaseDate": "2016-08-26",
+    "releaseStatus": "finished",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Supernatural"
+    ],
+    "medium": "anime",
+    "format": "movie",
+    "runtimeMinutes": 107,
+    "totalUnits": 1,
+    "tmdbId": null,
+    "anilistId": 21519,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Berserk",
+    "originalTitle": "ベルセルク",
+    "overview": "His name is Guts, the Black Swordsman, a feared warrior spoken of only in whispers. Bearer of a gigantic sword, an iron hand, and the scars of countless battles and tortures, his flesh is also indelibly marked with The Brand, an unholy symbol that draws the forces of darkness to him and dooms him as their sacrifice. But Guts won't take his fate lying down; he'll cut a crimson swath of carnage through the ranks of the damned—and anyone else foolish enough to oppose him! Accompanied by Puck the Elf, more an annoyance than a companion, Guts relentlessly follows a dark, bloodstained path that leads only to death...or vengeance.\n\n(Source: Dark Horse)\n\nNotes:\n\n- Volumes 1-5 contain the 16 prequel chapters 0A - 0P.\n\n- Chapter 83 was omitted from Volume 13 due to the author’s request.\n\n- Volume 14 includes “Berserk: The Prototype”.\n\n- Due to the author's passing, starting from Chapter 365, the manga is illustrated by Studio Gaga (Miura's assistants) and supervised by Kouji Mori (a close friend of Miura's).",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30002-Cul4OeN7bYtn.jpg",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30002-3TuoSMl20fUX.jpg",
+    "accent": "#d6861a",
+    "releaseDate": "1989-08-25",
+    "releaseStatus": "ongoing",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Horror",
+      "Psychological"
+    ],
+    "medium": "manga",
+    "format": "series",
+    "runtimeMinutes": null,
+    "totalUnits": null,
+    "tmdbId": null,
+    "anilistId": 30002,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Chainsaw Man",
+    "originalTitle": "チェンソーマン",
+    "overview": "The name says it all! Denji's life of poverty is changed forever when he merges with his pet chainsaw dog, Pochita! Now he's living in the big city and an official Devil Hunter. But he's got a lot to learn about his new job and chainsaw powers!\n\n(Source: MANGA Plus)\n\nNotes:\n\n- Nominated for the 2020 Manga Taisho Award.\n\n- Winner of the 2021 Kono Manga ga Sugoi Award.\n\n- Winner of the 66th Shogakukan Manga Award in the shounen category.\n\n- Winner of the 2021 and 2022 Harvey Award for Best Manga.\n\n- Chapters 1-97 were released in Weekly Shounen Jump from Dec 3, 2018 to Dec 13, 2020. The series resumed from Ch. 98 in Shounen Jump+ on July 12, 2022",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-euxXZEIfDY2u.png",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105778-ppHaMwown6c9.jpg",
+    "accent": "#f1c90d",
+    "releaseDate": "2018-12-03",
+    "releaseStatus": "finished",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama",
+      "Horror",
+      "Supernatural"
+    ],
+    "medium": "manga",
+    "format": "series",
+    "runtimeMinutes": null,
+    "totalUnits": 232,
+    "tmdbId": null,
+    "anilistId": 105778,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  },
+  {
+    "title": "Vagabond",
+    "originalTitle": "バガボンド",
+    "overview": "At seventeen years of age, Miyamoto Musashi--still known by his childhood name, Shinmen Takezo--was a wild young brute just setting out along the way of the sword.\n\nIn the aftermath of the epic Battle of Sekigahara, Takezo finds himself a fugitive survivor on the losing side of the war. Takezo's vicious nature has made him an outcast even in his own village, and he is hunted down like an animal. At this crucial crossroads in Takezo's life, an eccentric monk and a childhood friend are the only ones who can help him find his way.\n\n(Source: VIZ Media)",
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30656-9mW113O7rDnA.png",
+    "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30656-XYzvRlsc3iK4.jpg",
+    "accent": "#5e84b1",
+    "releaseDate": "1998-09-03",
+    "releaseStatus": "ongoing",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "medium": "manga",
+    "format": "series",
+    "runtimeMinutes": null,
+    "totalUnits": null,
+    "tmdbId": null,
+    "anilistId": 30656,
+    "tvmazeId": null,
+    "imdbId": null,
+    "seasons": []
+  }
+]

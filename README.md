@@ -1,0 +1,61 @@
+# Uwatch
+
+A personal library for films, TV shows, anime and manga. Track. Rate. Relive.
+
+## Run it
+
+Needs Node 20.9 or newer. There is no database to install.
+
+```
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:3000. Add a title, or press "Look around with sample data".
+
+Your library is saved in `.uwatch` in your home folder. Copy that folder, with the app stopped, to back it up.
+
+### Movie search
+
+TV shows, anime and manga can be searched without a key (TVMaze and AniList). Movies need a free TMDB token: copy `.env.example` to `.env.local`, fill in `TMDB_API_TOKEN` and restart.
+
+## What works
+
+- Dashboard, library, one page per type, in progress, watchlist, history, statistics and discover
+- Search and add, status, half-point ratings, episode and chapter progress, rewatches, removal
+- Filters by title, type, format, status, genre and rating; sorting; grid and list. Filters live in the address, so they can be bookmarked
+- Sample data that is labelled and can be removed in one press
+
+## Not built yet
+
+- Adding a title by hand, and editing notes, dates and priority
+- Custom lists, settings, export
+- Sign-in with Supabase. Until then, the app won't start against a hosted database unless you opt in (see `.env.example`)
+
+## How it fits together
+
+| Folder | Holds |
+|---|---|
+| `src/config` | Product name, navigation, environment settings |
+| `src/domain` | Tracking rules: progress, seasons, status changes. No database or UI, fully unit tested |
+| `src/db` | Schema, migrations, and the client (embedded PGlite, or Postgres with `DATABASE_URL`) |
+| `src/services` | Library, history, statistics, sample data, and one module per metadata provider |
+| `src/features` | Screens and their interactions |
+| `src/components` | Shared UI |
+
+To rename the app, edit `src/config/app.ts`.
+
+The browser previews each change with the same rules in `src/domain` that the server applies, so the screen updates at once and can't drift from what is saved.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build`, `npm start` | Production build, and run it |
+| `npm test` | Unit tests, plus integration tests on an in-memory Postgres |
+| `npm run lint`, `npm run typecheck` | Static checks |
+| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations to `DATABASE_URL`. The embedded database migrates itself |
+
+Metadata and artwork come from [AniList](https://anilist.co), [TVMaze](https://www.tvmaze.com) (CC BY-SA) and [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Inspired by [Yamtrack](https://github.com/FuzzyGrim/Yamtrack); no code is shared.
