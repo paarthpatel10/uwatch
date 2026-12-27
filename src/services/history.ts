@@ -75,6 +75,23 @@ export async function retractUnits(db: Database, userId: string, mediaId: string
   }
 }
 
+/** Moves the most recent finish to another day, so statistics follow the corrected date. */
+export async function moveCompletion(db: Database, userId: string, mediaId: string, date: Date) {
+  const [last] = await db
+    .select({ id: watchHistory.id })
+    .from(watchHistory)
+    .where(
+      and(
+        eq(watchHistory.userId, userId),
+        eq(watchHistory.mediaId, mediaId),
+        eq(watchHistory.activityType, "completed"),
+      ),
+    )
+    .orderBy(desc(watchHistory.activityDate))
+    .limit(1);
+  if (last) await db.update(watchHistory).set({ activityDate: date }).where(eq(watchHistory.id, last.id));
+}
+
 export async function getActivity(
   userId: string,
   { mediaId, limit = 50, offset = 0 }: { mediaId?: string; limit?: number; offset?: number } = {},

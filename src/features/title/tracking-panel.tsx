@@ -8,17 +8,26 @@ import { formatRating } from "@/components/media/rating";
 import { STATUS_ICONS, STATUS_TEXT } from "@/components/media/status";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { STATUSES, singleDoneLabel, statusLabel, type Status } from "@/domain/media";
+import { PRIORITIES, STATUSES, singleDoneLabel, statusLabel, type Status } from "@/domain/media";
 import { isSingle } from "@/domain/progress";
 import { removeTitleAction } from "@/features/library/actions";
 import { EpisodeGrid } from "@/features/tracking/episode-grid";
 import { positionText } from "@/features/tracking/labels";
 import { useTracking } from "@/features/tracking/use-tracking";
 import { cn, plural } from "@/lib/utils";
-import type { LibraryItem } from "@/services/library/types";
+import { hasFinished, type LibraryItem } from "@/services/library/types";
+import { EditEntryDialog, type EntryDates } from "./edit-entry-dialog";
+import { EditTitleDialog } from "./edit-title-dialog";
+import { Review } from "./review";
 
-export function TrackingPanel({ item: saved }: { item: LibraryItem }) {
-  const { item, moveTo, setStatus, setRating, addRewatch } = useTracking(saved);
+interface Props {
+  item: LibraryItem;
+  dates: EntryDates;
+  reviewedOn: string | null;
+}
+
+export function TrackingPanel({ item: saved, dates, reviewedOn }: Props) {
+  const { item, moveTo, setStatus, setRating, setPriority, addRewatch } = useTracking(saved);
   const single = isSingle(item);
   const done = singleDoneLabel(item.medium);
   // A film is never half-tracked, so "watching" is only offered if it is already set.
@@ -50,6 +59,23 @@ export function TrackingPanel({ item: saved }: { item: LibraryItem }) {
         )}
       </div>
 
+      {item.status === "planned" && (
+        <div role="group" aria-label="Priority" className="flex flex-wrap items-center gap-1">
+          <span className="mr-2 text-sm text-faint">When?</span>
+          {PRIORITIES.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={item.priority === value}
+              onClick={() => setPriority(value)}
+              className="h-9 rounded-md px-3 text-sm text-muted transition-colors hover:text-ink aria-pressed:bg-ink/12 aria-pressed:text-ink"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {!single && (
         <section>
           <div className="mb-4 flex items-baseline justify-between gap-4">
@@ -62,8 +88,19 @@ export function TrackingPanel({ item: saved }: { item: LibraryItem }) {
 
       <RatingControl key={item.rating ?? "none"} value={item.rating} onChange={setRating} />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-faint">
-        <span>{item.rewatchCount > 0 && `${done} again ${plural(item.rewatchCount, "time")}`}</span>
+      <Review mediaId={item.mediaId} title={item.title} review={item.review} writtenOn={reviewedOn} />
+
+      <div className="flex flex-wrap items-center gap-1 border-t border-line/60 pt-5 text-sm text-faint">
+        <EditEntryDialog
+          mediaId={item.mediaId}
+          medium={item.medium}
+          single={single}
+          finished={hasFinished(item)}
+          notes={item.notes}
+          dates={dates}
+        />
+        {item.isManual && <EditTitleDialog item={item} />}
+        <span className="mr-auto px-3">{item.rewatchCount > 0 && `${done} again ${plural(item.rewatchCount, "time")}`}</span>
         <RemoveTitle mediaId={item.mediaId} title={item.title} />
       </div>
     </div>

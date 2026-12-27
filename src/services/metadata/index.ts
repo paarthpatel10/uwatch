@@ -10,7 +10,7 @@ import type { ExternalRef, MetadataProvider, SearchOutcome, SearchResult, TitleD
 
 const providers: Record<ExternalRef["provider"], MetadataProvider> = { tmdb, anilist, tvmaze };
 
-export const MOVIE_SEARCH_NOTICE = "Movie search needs a free TMDB key. Shows, anime and manga work without one.";
+export const MOVIE_SEARCH_NOTICE = "Movie search needs a free TMDB key. You can still add movies by hand.";
 
 export function isMovieSearchReady() {
   return Boolean(env.tmdbToken);

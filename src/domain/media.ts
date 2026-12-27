@@ -73,6 +73,8 @@ export function unitLabel(medium: Medium, count = 1): string {
   return count === 1 ? word : `${word}s`;
 }
 
+export const REVIEW_LIMIT = 20_000;
+
 export const PRIORITIES = [
   { value: 0, label: "Someday" },
   { value: 1, label: "Soon" },

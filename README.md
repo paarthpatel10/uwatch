@@ -22,13 +22,14 @@ TV shows, anime and manga can be searched without a key (TVMaze and AniList). Mo
 ## What works
 
 - Dashboard, library, one page per type, in progress, watchlist, history, statistics and discover
-- Search and add, status, half-point ratings, episode and chapter progress, rewatches, removal
+- Search and add, or add a title by hand and edit it later
+- Status, half-point ratings, reviews, episode and chapter progress, rewatches, removal
+- Private notes, start and finish dates, and watchlist priority
 - Filters by title, type, format, status, genre and rating; sorting; grid and list. Filters live in the address, so they can be bookmarked
 - Sample data that is labelled and can be removed in one press
 
 ## Not built yet
 
-- Adding a title by hand, and editing notes, dates and priority
 - Custom lists, settings, export
 - Sign-in with Supabase. Until then, the app won't start against a hosted database unless you opt in (see `.env.example`)
 

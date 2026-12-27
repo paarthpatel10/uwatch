@@ -2,7 +2,9 @@
 
 import { refresh, revalidatePath } from "next/cache";
 import { z } from "zod";
+import { manualTitleSchema, toTitleDetails, type ManualTitleInput } from "@/domain/manual-title";
 import { MEDIUMS, STATUSES } from "@/domain/media";
+import { REVIEW_LIMIT } from "@/domain/media";
 import { requireUser } from "@/services/auth/session";
 import * as commands from "@/services/library/commands";
 import { fetchDetails } from "@/services/metadata";
@@ -55,6 +57,32 @@ export const removeTitleAction = async (mediaId: string) =>
 
 export const addTitleAction = async (from: z.input<typeof ref>, as: string) =>
   run(async (userId) => commands.addTitle(userId, await fetchDetails(ref.parse(from)), status.parse(as)));
+
+const day = z.iso.date().nullable();
+const entryEdit = z.object({
+  notes: z
+    .string()
+    .trim()
+    .max(2000)
+    .transform((v) => v || null),
+  startedOn: day,
+  completedOn: day,
+});
+
+export const setPriorityAction = async (mediaId: string, priority: number) =>
+  run((userId) => commands.setPriority(userId, id.parse(mediaId), z.number().int().min(0).max(2).parse(priority)));
+
+export const setReviewAction = async (mediaId: string, text: string) =>
+  run((userId) => commands.setReview(userId, id.parse(mediaId), z.string().max(REVIEW_LIMIT).parse(text)));
+
+export const editEntryAction = async (mediaId: string, edit: z.input<typeof entryEdit>) =>
+  run((userId) => commands.editEntry(userId, id.parse(mediaId), entryEdit.parse(edit)));
+
+export const addManualTitleAction = async (input: ManualTitleInput, as: string) =>
+  run((userId) => commands.addManualTitle(userId, toTitleDetails(manualTitleSchema.parse(input)), status.parse(as)));
+
+export const editManualTitleAction = async (mediaId: string, input: ManualTitleInput) =>
+  run((userId) => commands.editManualTitle(userId, id.parse(mediaId), toTitleDetails(manualTitleSchema.parse(input))));
 
 export const loadSamplesAction = async () => run((userId) => loadSamples(userId));
 

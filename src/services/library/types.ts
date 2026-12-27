@@ -28,14 +28,22 @@ export interface LibraryItem {
   rewatchCount: number;
   priority: number;
   notes: string | null;
+  review: string | null;
+  reviewedAt: Date | null;
   startedAt: Date | null;
   completedAt: Date | null;
   lastWatchedAt: Date | null;
   addedAt: Date;
   isSample: boolean;
+  /** Added by hand, so its details can be edited. */
+  isManual: boolean;
 }
 
 export function shapeOf(item: Pick<LibraryItem, keyof MediaShape>): MediaShape {
   const { medium, format, totalUnits, releaseStatus, seasons } = item;
   return { medium, format, totalUnits, releaseStatus, seasons };
 }
+
+/** Finished at least once, including while rewatching. */
+export const hasFinished = (item: Pick<LibraryItem, "status">) =>
+  item.status === "completed" || item.status === "rewatching";

@@ -8,7 +8,7 @@ import { kindLabel, unitLabel } from "@/domain/media";
 import { isSingle } from "@/domain/progress";
 import { ActivityList } from "@/features/history/activity-list";
 import { TrackingPanel } from "@/features/title/tracking-panel";
-import { formatDate } from "@/lib/dates";
+import { dayKey, formatDate } from "@/lib/dates";
 import { plural } from "@/lib/utils";
 import { requireUser } from "@/services/auth/session";
 import { getActivity } from "@/services/history";
@@ -77,7 +77,15 @@ export default async function TitlePage(props: Props) {
           <h1 className="title-face text-[clamp(2.75rem,5.5vw,4.75rem)]">{item.title}</h1>
           {item.overview && <Overview text={item.overview} />}
           <div className="mt-9">
-            <TrackingPanel item={item} />
+            <TrackingPanel
+              item={item}
+              reviewedOn={item.reviewedAt && formatDate(item.reviewedAt)}
+              dates={{
+                started: item.startedAt && dayKey(item.startedAt),
+                completed: item.completedAt && dayKey(item.completedAt),
+                today: dayKey(new Date()),
+              }}
+            />
           </div>
         </div>
 
@@ -93,6 +101,11 @@ export default async function TitlePage(props: Props) {
                 ),
             )}
           </dl>
+          {item.notes && (
+            <Section title="Note">
+              <p className="whitespace-pre-line text-muted">{item.notes}</p>
+            </Section>
+          )}
           {activity.length > 0 && (
             <Section title="Activity">
               <ActivityList activity={activity} compact />

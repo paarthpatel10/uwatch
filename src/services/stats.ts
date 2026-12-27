@@ -4,21 +4,19 @@ import { env } from "@/config/env";
 import { getDb } from "@/db/client";
 import { media, watchHistory } from "@/db/schema";
 import { MEDIUMS, type Medium } from "@/domain/media";
-import type { LibraryItem } from "./library/types";
+import { hasFinished, type LibraryItem } from "./library/types";
 
 export type ByMedium = Record<Medium, number>;
 const zero = (): ByMedium => ({ film: 0, television: 0, anime: 0, manga: 0 });
 
 const isRated = (item: LibraryItem): item is LibraryItem & { rating: number } => item.rating !== null;
-/** Rewatching something means it has been finished before. */
-export const isFinished = (item: LibraryItem) => item.status === "completed" || item.status === "rewatching";
 
 export function summarize(items: LibraryItem[]) {
   const tracked = zero();
   const finished = zero();
   for (const item of items) {
     tracked[item.medium] += 1;
-    if (isFinished(item)) finished[item.medium] += 1;
+    if (hasFinished(item)) finished[item.medium] += 1;
   }
   return { tracked, finished };
 }

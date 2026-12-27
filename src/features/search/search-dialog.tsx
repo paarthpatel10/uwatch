@@ -1,10 +1,14 @@
 "use client";
 
-import { LoaderCircle, Search } from "lucide-react";
+import { LoaderCircle, PenLine, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Poster } from "@/components/media/poster";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { MEDIUMS, MEDIUM_LABELS, kindLabel, type Medium } from "@/domain/media";
+import { addManualTitleAction } from "@/features/library/actions";
+import { ManualTitleForm, emptyTitle } from "@/features/title/manual-title-form";
 import type { SearchResult } from "@/services/metadata/types";
 import { AddButton } from "./add-button";
 
@@ -29,6 +33,8 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
   const [text, setText] = useState("");
   const [medium, setMedium] = useState<Medium | null>(null);
   const [state, setState] = useState<State | null>(null);
+  const [byHand, setByHand] = useState(false);
+  const router = useRouter();
   const query = text.trim();
   const key = `${medium ?? "all"}:${query}`;
   const ready = query.length >= 2;
@@ -54,6 +60,30 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
   }, [key, query, medium, ready]);
 
   const data = state && "data" in state && ready ? state.data : null;
+  if (byHand) {
+    return (
+      <div className="overflow-y-auto p-6">
+        <p className="heading-face mb-5 text-2xl">Add by hand</p>
+        <ManualTitleForm
+          withStatus
+          initial={emptyTitle(query, medium)}
+          submitLabel="Add title"
+          cancelLabel="Back to search"
+          onCancel={() => setByHand(false)}
+          onSave={async (input, status) => {
+            const result = await addManualTitleAction(input, status);
+            if (result.ok) {
+              toast.success(`Added ${input.title.trim()}`);
+              onNavigate();
+              router.push(`/title/${result.data.mediaId}`);
+            }
+            return result;
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <>
       <label className="flex items-center gap-3 border-b border-line px-5">
@@ -115,6 +145,14 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
           ))}
         </ul>
       </div>
+      <button
+        type="button"
+        onClick={() => setByHand(true)}
+        className="flex shrink-0 items-center gap-3 border-t border-line px-5 py-3.5 text-left text-sm text-muted transition-colors hover:bg-raised/60 hover:text-ink"
+      >
+        <PenLine className="size-4 shrink-0" aria-hidden />
+        Can&apos;t find it? Add it by hand
+      </button>
     </>
   );
 }

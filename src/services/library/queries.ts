@@ -33,11 +33,14 @@ export function toItem(m: MediaRow, entry: LibraryRow, seasons: Season[]): Libra
     rewatchCount: entry.rewatchCount,
     priority: entry.priority,
     notes: entry.notes,
+    review: entry.review,
+    reviewedAt: entry.reviewedAt,
     startedAt: entry.startedAt,
     completedAt: entry.completedAt,
     lastWatchedAt: entry.lastWatchedAt,
     addedAt: entry.createdAt,
     isSample: entry.isSample,
+    isManual: m.createdBy !== null,
   };
 }
 

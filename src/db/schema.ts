@@ -111,7 +111,10 @@ export const userLibrary = pgTable(
     currentEpisode: integer("current_episode").notNull().default(0),
     rewatchCount: integer("rewatch_count").notNull().default(0),
     priority: smallint("priority").notNull().default(0),
+    /** A private reminder. What someone thought of the title goes in `review`. */
     notes: text("notes"),
+    review: text("review"),
+    reviewedAt: at("reviewed_at"),
     startedAt: at("started_at"),
     completedAt: at("completed_at"),
     lastWatchedAt: at("last_watched_at"),

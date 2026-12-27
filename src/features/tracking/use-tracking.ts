@@ -8,6 +8,7 @@ import { changePosition, changeStatus, logRewatch, type TrackingState } from "@/
 import {
   addRewatchAction,
   setPositionAction,
+  setPriorityAction,
   setRatingAction,
   setStatusAction,
   type ActionResult,
@@ -51,6 +52,9 @@ export function useTracking(saved: LibraryItem) {
     },
     setRating(rating: number | null) {
       save({ rating }, () => setRatingAction(item.mediaId, rating));
+    },
+    setPriority(priority: number) {
+      save({ priority }, () => setPriorityAction(item.mediaId, priority));
     },
     addRewatch() {
       const { state } = logRewatch(shape, item, new Date());

@@ -3,7 +3,7 @@ import { ViewTransition } from "react";
 import { Poster, tint } from "@/components/media/poster";
 import { RatingTag } from "@/components/media/rating";
 import { StatusTag } from "@/components/media/status";
-import { kindLabel } from "@/domain/media";
+import { PRIORITIES, kindLabel } from "@/domain/media";
 import { EpisodeStrip } from "@/features/tracking/episode-strip";
 import { QuickAdvance } from "@/features/tracking/quick-advance";
 import type { LibraryItem } from "@/services/library/types";
@@ -46,6 +46,9 @@ export function PosterCard({ item, morph = true, sizes = "(min-width: 768px) 190
         </p>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted">
           <StatusTag status={item.status} medium={item.medium} />
+          {item.status === "planned" && item.priority > 0 && (
+            <span className="font-medium text-ink">{PRIORITIES.find((p) => p.value === item.priority)?.label}</span>
+          )}
           {item.rating !== null && <RatingTag value={item.rating} />}
         </p>
       </div>
