@@ -3,7 +3,7 @@ import { env } from "@/config/env";
 import type { Medium } from "@/domain/media";
 import { posterAccent } from "./accent";
 import { anilist } from "./anilist";
-import { ProviderError } from "./http";
+import { ProviderError, simplify, yearOf } from "./http";
 import { tmdb } from "./tmdb";
 import { tvmaze } from "./tvmaze";
 import type { ExternalRef, MetadataProvider, SearchOutcome, SearchResult, TitleDetails } from "./types";
@@ -76,6 +76,68 @@ export async function fetchDetails(ref: ExternalRef): Promise<TitleDetails> {
     genres: normalizeGenres(details.genres),
     accent: details.accent ?? (await posterAccent(details.posterUrl)),
   };
+}
+
+/** Details for a MyAnimeList list, keyed by its own ids. Titles AniList doesn't have are absent. */
+export async function fetchByMalIds(medium: Medium, malIds: number[]): Promise<Map<number, TitleDetails>> {
+  const found = await anilist.byMalIds(medium, malIds);
+  return new Map(found.flatMap((d) => (d.malId ? [[d.malId, { ...d, genres: normalizeGenres(d.genres) }]] : [])));
+}
+
+async function inPool<T, R>(items: T[], size: number, work: (item: T) => Promise<R>): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await work(items[index]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(size, items.length) }, worker));
+  return results;
+}
+
+export interface ImdbTitle {
+  imdbId: string;
+  title: string;
+  year: number | null;
+  film: boolean;
+  animated: boolean;
+}
+
+/** TMDB's IMDb links are typed in by volunteers, and a few point at the wrong title. */
+export function isSameTitle(wanted: ImdbTitle, found: TitleDetails): boolean {
+  const name = simplify(wanted.title);
+  const alike = [found.title, found.originalTitle].map(simplify).some((t) => t !== "" && (t.includes(name) || name.includes(t)));
+  const year = yearOf(found.releaseDate);
+  return alike || wanted.year === null || year === null || Math.abs(year - wanted.year) <= 1;
+}
+
+/** Details by IMDb id. Anime is handed to AniList, so it matches what a MyAnimeList import creates. */
+export async function fetchByImdbIds(titles: ImdbTitle[]): Promise<Map<string, TitleDetails>> {
+  const hits = await inPool(titles, 12, async (wanted) => {
+    const hit = await tmdb.byImdbId(wanted.imdbId);
+    if (!hit || !isSameTitle(wanted, hit.details)) return null;
+    if (hit.anime) return hit;
+    return { ...hit, details: { ...hit.details, accent: await posterAccent(hit.details.posterUrl) } };
+  });
+  const askAniList = titles.flatMap((wanted, index) => {
+    const hit = hits[index];
+    if (hit?.anime) {
+      const { title, originalTitle, releaseDate, medium } = hit.details;
+      return [{ index, hint: { title, originalTitle, year: yearOf(releaseDate), film: medium === "film" } }];
+    }
+    if (hit || !wanted.animated) return [];
+    return [{ index, hint: { title: wanted.title, originalTitle: null, year: wanted.year, film: wanted.film, unsure: true } }];
+  });
+  const matches = await anilist.matchAnime(askAniList.map(({ hint }) => hint));
+  const anime = new Map(askAniList.map(({ index }, n) => [index, matches[n]]));
+  return new Map(
+    titles.flatMap(({ imdbId }, index) => {
+      const details = anime.get(index) ?? hits[index]?.details;
+      return details ? [[imdbId, { ...details, genres: normalizeGenres(details.genres) }] as const] : [];
+    }),
+  );
 }
 
 export interface Shelf {

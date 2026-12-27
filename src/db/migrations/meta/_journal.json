@@ -15,6 +15,13 @@
       "when": 1798353331092,
       "tag": "0001_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798356609075,
+      "tag": "0002_mal_id",
+      "breakpoints": true
     }
   ]
 }

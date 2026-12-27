@@ -62,6 +62,8 @@ export const media = pgTable(
     totalUnits: integer("total_units"),
     tmdbId: integer("tmdb_id"),
     anilistId: integer("anilist_id"),
+    /** MyAnimeList numbers anime and manga separately, so read it together with `medium`. */
+    malId: integer("mal_id"),
     tvmazeId: integer("tvmaze_id"),
     imdbId: text("imdb_id"),
     /** Set for hand-entered titles, which only their creator can see and edit. */
@@ -77,6 +79,7 @@ export const media = pgTable(
     uniqueIndex("media_tvmaze_unique").on(t.tvmazeId),
     uniqueIndex("media_imdb_unique").on(t.imdbId),
     index("media_genres_idx").using("gin", t.genres),
+    index("media_mal_idx").on(t.medium, t.malId),
     index("media_created_by_idx").on(t.createdBy),
   ],
 ).enableRLS();

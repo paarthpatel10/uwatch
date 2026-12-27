@@ -22,7 +22,7 @@ const YOU = "00000000-0000-4000-8000-000000000002";
 const show: TitleDetails = {
   title: "Test Show", originalTitle: null, overview: null, posterUrl: null, backdropUrl: null, accent: null,
   releaseDate: "2020-01-01", releaseStatus: "finished", genres: ["Drama"], medium: "television", format: "series",
-  runtimeMinutes: 50, totalUnits: null, tmdbId: null, anilistId: null, tvmazeId: 1, imdbId: "tt1",
+  runtimeMinutes: 50, totalUnits: null, tmdbId: null, anilistId: null, malId: null, tvmazeId: 1, imdbId: "tt1",
   seasons: [{ number: 1, name: null, episodeCount: 3 }, { number: 2, name: null, episodeCount: 2 }],
 };
 

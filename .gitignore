@@ -10,3 +10,9 @@ next-env.d.ts
 .data/
 .vercel
 .DS_Store
+
+# Personal list exports
+animelist_*
+mangalist_*
+*.xml.gz
+/*.csv

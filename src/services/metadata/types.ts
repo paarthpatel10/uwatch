@@ -38,6 +38,7 @@ export interface TitleDetails {
   totalUnits: number | null;
   tmdbId: number | null;
   anilistId: number | null;
+  malId: number | null;
   tvmazeId: number | null;
   imdbId: string | null;
   seasons: { number: number; name: string | null; episodeCount: number | null }[];

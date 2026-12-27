@@ -74,7 +74,7 @@ function EntryForm({ mediaId, medium, single, finished, notes, dates, onDone }: 
           {finished && (
             <Field label={single ? singleDoneLabel(medium) : "Finished"} hint="History and statistics follow this date.">
               {(field) => (
-                <input {...field} type="date" required max={dates.today} value={completed} onChange={(e) => setCompleted(e.target.value)} className={inputClass} />
+                <input {...field} type="date" required={dates.completed !== null} max={dates.today} value={completed} onChange={(e) => setCompleted(e.target.value)} className={inputClass} />
               )}
             </Field>
           )}

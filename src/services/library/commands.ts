@@ -97,7 +97,7 @@ export const setReview = (userId: string, mediaId: string, text: string, db?: Da
 };
 
 /** Dates are plain days (YYYY-MM-DD); noon UTC is the same day almost everywhere. */
-const fromDay = (day: string) => new Date(`${day}T12:00:00Z`);
+export const fromDay = (day: string) => new Date(`${day}T12:00:00Z`);
 
 export interface EntryEdit {
   notes: string | null;
@@ -129,7 +129,7 @@ export async function editEntry(userId: string, mediaId: string, edit: EntryEdit
       if (completedAt.getTime() !== item.completedAt?.getTime()) {
         patch.completedAt = completedAt;
         if (item.rewatchCount === 0 && item.status === "completed") patch.lastWatchedAt = completedAt;
-        await moveCompletion(tx, userId, mediaId, completedAt);
+        await moveCompletion(tx, userId, mediaId, completedAt, item.units);
       }
     }
     await tx.update(userLibrary).set(patch).where(owned(userId, mediaId));
@@ -160,6 +160,7 @@ export async function upsertMedia(db: Database, details: TitleDetails): Promise<
       .set({
         tmdbId: existing.tmdbId ?? details.tmdbId,
         anilistId: existing.anilistId ?? details.anilistId,
+        malId: existing.malId ?? details.malId,
         tvmazeId: existing.tvmazeId ?? details.tvmazeId,
         imdbId: existing.imdbId ?? details.imdbId,
       })
@@ -170,7 +171,7 @@ export async function upsertMedia(db: Database, details: TitleDetails): Promise<
   return insertMedia(db, details, null);
 }
 
-async function insertMedia(db: Database, details: TitleDetails, createdBy: string | null): Promise<string> {
+export async function insertMedia(db: Database, details: TitleDetails, createdBy: string | null): Promise<string> {
   const { seasons, ...values } = details;
   const [created] = await db.insert(media).values({ ...values, createdBy }).returning({ id: media.id });
   await replaceSeasons(db, created!.id, seasons);

@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // PGlite loads WebAssembly from its own package folder, so it can't be bundled.
   serverExternalPackages: ["@electric-sql/pglite", "postgres", "sharp"],
+  // Room for a large exported list on the import page.
+  experimental: { serverActions: { bodySizeLimit: "10mb" } },
   images: {
     // Artwork never changes at a given address, and some originals are over a megabyte.
     minimumCacheTTL: 60 * 60 * 24 * 30,

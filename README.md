@@ -36,6 +36,10 @@ Your library is saved in `.uwatch` in your home folder. Copy that folder, with t
 
 TV shows, anime and manga can be searched without a key (TVMaze and AniList). Movies need a free TMDB token: copy `.env.example` to `.env.local`, fill in `TMDB_API_TOKEN` and restart.
 
+### Bring your lists
+
+Open Import and choose the file MyAnimeList or IMDb gave you. IMDb files need the TMDB token above. Neither site exports written reviews, and IMDb doesn't say when you watched something: the day you rated a movie is used instead, unless you turn that off.
+
 ## What works
 
 - Dashboard, library, one page per type, in progress, watchlist, history, statistics and discover
@@ -43,6 +47,7 @@ TV shows, anime and manga can be searched without a key (TVMaze and AniList). Mo
 - Status, half-point ratings, reviews, episode and chapter progress, rewatches, removal
 - Private notes, start and finish dates, and watchlist priority
 - Filters by title, type, format, status, genre and rating; sorting; grid and list. Filters live in the address, so they can be bookmarked
+- Import from MyAnimeList (anime and manga lists) and IMDb (ratings and watchlist), with a preview before anything is saved. Import again later to pick up changes
 - Sample data that is labelled and can be removed in one press
 
 ## Not built yet
@@ -57,7 +62,7 @@ TV shows, anime and manga can be searched without a key (TVMaze and AniList). Mo
 | `src/config` | Product name, navigation, environment settings |
 | `src/domain` | Tracking rules: progress, seasons, status changes. No database or UI, fully unit tested |
 | `src/db` | Schema, migrations, and the client (embedded PGlite, or Postgres with `DATABASE_URL`) |
-| `src/services` | Library, history, statistics, sample data, and one module per metadata provider |
+| `src/services` | Library, history, statistics, importing, sample data, and one module per metadata provider |
 | `src/features` | Screens and their interactions |
 | `src/components` | Shared UI |
 

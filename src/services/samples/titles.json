@@ -21,7 +21,8 @@
     "anilistId": null,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "The Dark Knight",
@@ -45,7 +46,8 @@
     "anilistId": null,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Parasite",
@@ -69,7 +71,8 @@
     "anilistId": null,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Dune",
@@ -92,7 +95,8 @@
     "anilistId": null,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Whiplash",
@@ -115,7 +119,8 @@
     "anilistId": null,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Blade Runner 2049",
@@ -138,7 +143,8 @@
     "anilistId": null,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Severance",
@@ -173,7 +179,8 @@
         "name": null,
         "episodeCount": 10
       }
-    ]
+    ],
+    "malId": null
   },
   {
     "title": "Dark",
@@ -213,7 +220,8 @@
         "name": null,
         "episodeCount": 8
       }
-    ]
+    ],
+    "malId": null
   },
   {
     "title": "The Bear",
@@ -263,7 +271,8 @@
         "name": null,
         "episodeCount": 8
       }
-    ]
+    ],
+    "malId": null
   },
   {
     "title": "Breaking Bad",
@@ -313,7 +322,8 @@
         "name": null,
         "episodeCount": 16
       }
-    ]
+    ],
+    "malId": null
   },
   {
     "title": "Frieren: Beyond Journey’s End",
@@ -337,7 +347,8 @@
     "anilistId": 154587,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Vinland Saga",
@@ -361,7 +372,8 @@
     "anilistId": 101348,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Cowboy Bebop",
@@ -386,7 +398,8 @@
     "anilistId": 1,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Spirited Away",
@@ -411,7 +424,8 @@
     "anilistId": 199,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Your Name.",
@@ -435,7 +449,8 @@
     "anilistId": 21519,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Berserk",
@@ -462,7 +477,8 @@
     "anilistId": 30002,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Chainsaw Man",
@@ -488,7 +504,8 @@
     "anilistId": 105778,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   },
   {
     "title": "Vagabond",
@@ -512,6 +529,7 @@
     "anilistId": 30656,
     "tvmazeId": null,
     "imdbId": null,
-    "seasons": []
+    "seasons": [],
+    "malId": null
   }
 ]

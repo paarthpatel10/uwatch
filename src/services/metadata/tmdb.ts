@@ -13,6 +13,7 @@ interface TmdbListItem {
   original_name?: string;
   original_language?: string;
   genre_ids?: number[];
+  genres?: { id: number; name: string }[];
   release_date?: string;
   first_air_date?: string;
   poster_path: string | null;
@@ -22,7 +23,7 @@ interface TmdbListItem {
 interface TmdbDetails extends TmdbListItem {
   backdrop_path: string | null;
   status?: string;
-  genres: { name: string }[];
+  genres: { id: number; name: string }[];
   runtime?: number | null;
   episode_run_time?: number[];
   number_of_episodes?: number;
@@ -34,12 +35,13 @@ interface TmdbDetails extends TmdbListItem {
 const ANIMATION = 16;
 const image = (path: string | null, size: string) => (path ? `https://image.tmdb.org/t/p/${size}${path}` : null);
 
-function get<T>(path: string, params: Record<string, string> = {}): Promise<T> {
+function get<T>(path: string, params: Record<string, string> = {}, patience?: number): Promise<T> {
   const token = env.tmdbToken;
   if (!token) throw new ProviderError("TMDB", 401);
   const search = new URLSearchParams(params);
   return fetchJson<T>("TMDB", `https://api.themoviedb.org/3${path}?${search}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    patience,
   });
 }
 
@@ -63,7 +65,7 @@ function toResult(item: TmdbListItem, medium: Medium): SearchResult {
 
 /** Japanese animation is AniList's job; listing it twice would create duplicates. */
 const isAnime = (item: TmdbListItem) =>
-  item.original_language === "ja" && (item.genre_ids?.includes(ANIMATION) ?? false);
+  item.original_language === "ja" && (item.genre_ids ?? item.genres?.map((g) => g.id) ?? []).includes(ANIMATION);
 
 const mediumOf = (item: TmdbListItem): Medium | null =>
   item.media_type === "movie" ? "film" : item.media_type === "tv" ? "television" : null;
@@ -98,6 +100,7 @@ export function toDetails(item: TmdbDetails, medium: Medium): TitleDetails {
     totalUnits: film ? null : (item.number_of_episodes ?? null),
     tmdbId: item.id,
     anilistId: null,
+    malId: null,
     tvmazeId: null,
     imdbId: item.imdb_id || item.external_ids?.imdb_id || null,
     // Season 0 is TMDB's bucket for extras, and announced seasons have no episodes yet.
@@ -107,7 +110,27 @@ export function toDetails(item: TmdbDetails, medium: Medium): TitleDetails {
   };
 }
 
-export const tmdb: MetadataProvider & { trending(): Promise<SearchResult[]> } = {
+interface TmdbProvider extends MetadataProvider {
+  trending(): Promise<SearchResult[]>;
+  byImdbId(imdbId: string): Promise<{ details: TitleDetails; anime: boolean } | null>;
+}
+
+export const tmdb: TmdbProvider = {
+  /** Null when TMDB doesn't know the id. */
+  async byImdbId(imdbId) {
+    const found = await get<{ movie_results: TmdbListItem[]; tv_results: TmdbListItem[] }>(
+      `/find/${imdbId}`,
+      { external_source: "imdb_id" },
+      2,
+    );
+    const film = found.movie_results[0];
+    const show = found.tv_results[0];
+    if (!film && !show) return null;
+    const medium: Medium = film ? "film" : "television";
+    const item = await get<TmdbDetails>(`/${film ? "movie" : "tv"}/${(film ?? show)!.id}`, { append_to_response: "external_ids" }, 2);
+    return { details: { ...toDetails(item, medium), imdbId }, anime: isAnime(item) };
+  },
+
   async search(query, medium) {
     if (medium) {
       const path = medium === "film" ? "/search/movie" : "/search/tv";

@@ -1,10 +1,11 @@
 import "server-only";
 import type { Format, Medium, ReleaseStatus } from "@/domain/media";
-import { ProviderError, fetchJson, toPlainText } from "./http";
+import { ProviderError, fetchJson, toPlainText, simplify } from "./http";
 import type { MetadataProvider, SearchResult, TitleDetails } from "./types";
 
 interface AniListMedia {
   id: number;
+  idMal: number | null;
   type: "ANIME" | "MANGA";
   format: string | null;
   status: string | null;
@@ -20,7 +21,7 @@ interface AniListMedia {
 }
 
 const FIELDS = `
-  id type format status
+  id idMal type format status
   title { romaji english native }
   description(asHtml: false)
   startDate { year month day }
@@ -34,12 +35,13 @@ const LISTS = {
   manga: `(type: MANGA, isAdult: false, format_not_in: [NOVEL], ARGS) { ${FIELDS} }`,
 };
 
-async function query<T>(source: string, variables: Record<string, unknown>, revalidate?: number): Promise<T> {
+async function query<T>(source: string, variables: Record<string, unknown>, revalidate?: number, patience?: number): Promise<T> {
   const body = await fetchJson<{ data: T | null }>("AniList", "https://graphql.anilist.co", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ query: source, variables }),
     revalidate,
+    patience,
   });
   if (!body.data) throw new ProviderError("AniList", null);
   return body.data;
@@ -97,6 +99,7 @@ export function toDetails(m: AniListMedia): TitleDetails {
     totalUnits: m.type === "MANGA" ? m.chapters : m.episodes,
     tmdbId: null,
     anilistId: m.id,
+    malId: m.idMal,
     tvmazeId: null,
     imdbId: null,
     seasons: [],
@@ -112,7 +115,104 @@ function listQuery(mediums: Medium[], args: string, signature: string, perPage: 
 
 type ListResponse = Partial<Record<"anime" | "manga", { media: AniListMedia[] }>>;
 
-export const anilist: MetadataProvider & { trending(): Promise<Record<"anime" | "manga", SearchResult[]>> } = {
+/** Most entries AniList returns in one page. */
+const PAGE = 50;
+/** Fewer ids than a page holds, because one MyAnimeList id can bring back several entries. */
+const IDS_PER_PAGE = 40;
+
+/** What two names have in common, in whole words: "Show 1st Part" and "Show 2nd Part" give "Show". */
+function sharedName(a: string, b: string): string {
+  const [x, y] = [a.split(" "), b.split(" ")];
+  const end = x.findIndex((word, index) => word !== y[index]);
+  return end < 0 ? a : x.slice(0, end).join(" ").replace(/[\s:–-]+$/, "");
+}
+
+/** AniList splits some shows that MyAnimeList counts as one. Joins them back, earliest part first. */
+export function joinParts(parts: TitleDetails[]): TitleDetails[] {
+  const byMalId = new Map<number | null, TitleDetails>();
+  const inOrder = [...parts].sort((a, b) => (a.releaseDate ?? "9999").localeCompare(b.releaseDate ?? "9999"));
+  for (const part of inOrder) {
+    const whole = byMalId.get(part.malId);
+    if (!whole) {
+      byMalId.set(part.malId, part);
+      continue;
+    }
+    byMalId.set(part.malId, {
+      ...whole,
+      title: sharedName(whole.title, part.title) || whole.title,
+      totalUnits: whole.totalUnits !== null && part.totalUnits !== null ? whole.totalUnits + part.totalUnits : null,
+    });
+  }
+  return [...byMalId.values()];
+}
+
+export interface AnimeHint {
+  title: string;
+  originalTitle: string | null;
+  year: number | null;
+  film: boolean;
+  /** Set when the hint may not be anime at all, so a matching year alone proves nothing. */
+  unsure?: boolean;
+}
+
+/** The entry a hint is about: same kind, and the same name or the same year. */
+function pick(hint: AnimeHint, candidates: AniListMedia[]): AniListMedia | null {
+  const names = [simplify(hint.title), simplify(hint.originalTitle)].filter(Boolean);
+  const sameKind = candidates.filter((c) => (formatOf(c) === "movie") === hint.film);
+  const named = sameKind.filter((c) => [c.title.english, c.title.romaji, c.title.native].some((t) => names.includes(simplify(t))));
+  const near = (c: AniListMedia) => hint.year !== null && c.startDate.year !== null && Math.abs(c.startDate.year - hint.year) <= 1;
+  if (hint.unsure) {
+    // AniList splits long shows into parts ("… 1st Stage"), so the name may carry on past the hint's.
+    const starts = (c: AniListMedia) => [c.title.english, c.title.romaji].some((t) => names.some((name) => simplify(t).startsWith(name)));
+    return named.find(near) ?? sameKind.find((c) => near(c) && starts(c)) ?? null;
+  }
+  return named.find(near) ?? named[0] ?? sameKind.find(near) ?? null;
+}
+
+interface AniListProvider extends MetadataProvider {
+  /** Finds anime that another site described; results line up with the hints. */
+  matchAnime(hints: AnimeHint[]): Promise<(TitleDetails | null)[]>;
+  trending(): Promise<Record<"anime" | "manga", SearchResult[]>>;
+  byMalIds(medium: Medium, malIds: number[]): Promise<TitleDetails[]>;
+}
+
+export const anilist: AniListProvider = {
+  async matchAnime(hints) {
+    const matched: (TitleDetails | null)[] = [];
+    for (let i = 0; i < hints.length; i += 10) {
+      const batch = hints.slice(i, i + 10);
+      const signature = batch.map((_, n) => `$q${n}: String`).join(", ");
+      const parts = batch.map((_, n) => `m${n}: Page(perPage: 6) { media(search: $q${n}, type: ANIME) { ${FIELDS} } }`);
+      const data = await query<Record<string, { media: AniListMedia[] }>>(
+        `query (${signature}) { ${parts.join("\n")} }`,
+        Object.fromEntries(batch.map((hint, n) => [`q${n}`, hint.title])),
+        24 * 3600,
+        2,
+      );
+      for (const [n, hint] of batch.entries()) {
+        const best = pick(hint, data[`m${n}`]?.media ?? []);
+        matched.push(best && toDetails(best));
+      }
+    }
+    return matched;
+  },
+
+  /** One request per 40 titles, two at a time, to stay well inside AniList's 30 a minute. */
+  async byMalIds(medium, malIds) {
+    const type = medium === "manga" ? "MANGA" : "ANIME";
+    const source = `query ($ids: [Int]) { Page(perPage: ${PAGE}) { media(idMal_in: $ids, type: ${type}) { ${FIELDS} } } }`;
+    const pages: number[][] = [];
+    for (let i = 0; i < malIds.length; i += IDS_PER_PAGE) pages.push(malIds.slice(i, i + IDS_PER_PAGE));
+    const found: TitleDetails[] = [];
+    for (let i = 0; i < pages.length; i += 2) {
+      const batch = await Promise.all(
+        pages.slice(i, i + 2).map((ids) => query<{ Page: { media: AniListMedia[] } }>(source, { ids }, 24 * 3600, 2)),
+      );
+      found.push(...batch.flatMap((data) => data.Page.media.map(toDetails)));
+    }
+    return joinParts(found);
+  },
+
   async search(text, medium) {
     const mediums: Medium[] = medium ? [medium] : ["anime", "manga"];
     const source = listQuery(mediums, "search: $search, sort: SEARCH_MATCH", "($search: String)", 12);

@@ -59,6 +59,7 @@ export function toDetails(show: Show, today: string): TitleDetails {
     totalUnits: [...aired.values()].reduce((a, b) => a + b, 0) || null,
     tmdbId: null,
     anilistId: null,
+    malId: null,
     tvmazeId: show.id,
     imdbId: show.externals.imdb,
     seasons: [...aired]

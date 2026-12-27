@@ -10,6 +10,7 @@ import {
   Play,
   Sparkles,
   Tv,
+  Upload,
   type LucideIcon,
 } from "lucide-react";
 
@@ -37,6 +38,7 @@ export const navigation: NavItem[][] = [
     { href: "/watchlist", label: "Watchlist", icon: Bookmark },
     { href: "/history", label: "History", icon: History },
     { href: "/statistics", label: "Statistics", icon: BarChart3 },
+    { href: "/import", label: "Import", icon: Upload },
   ],
 ];
 

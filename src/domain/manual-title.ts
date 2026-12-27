@@ -84,6 +84,7 @@ export function toTitleDetails(input: ManualTitle): TitleDetails {
     totalUnits: film ? null : input.units.reduce((sum, n) => sum + n, 0) || null,
     tmdbId: null,
     anilistId: null,
+    malId: null,
     tvmazeId: null,
     imdbId: null,
     seasons: seasons.map((episodeCount, index) => ({ number: index + 1, name: null, episodeCount })),
